@@ -8,8 +8,8 @@ for line in file:
     appearances.update({id: (appearances.get(id) or 0) + 1})
 
 for x in range(3):
-    top_key = max(appearances, key=lambda key: appearances[key])
-    product *= int(top_key)
-    appearances.pop(top_key)
+    max_key = max(appearances, key=lambda key: appearances[key])
+    product *= int(max_key)
+    appearances.pop(max_key)
 
 print(product)

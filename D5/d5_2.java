@@ -8,7 +8,7 @@ public static void main (String[] args) {
         String text = Files.readString(Path.of("data.txt"));
         String [] options = text.split("\\s");
         for(String option : options) {
-            reached_numbers = recurse_press(interpret(option, 0), 0, options, reached_numbers);
+            reached_numbers = recurse_press(interpret(option, 0), options, reached_numbers);
         }
 
     }
@@ -24,13 +24,13 @@ public static void main (String[] args) {
     System.out.println(total);
 }
 
-public static HashSet<Integer> recurse_press(int number, int previous, String[] options, HashSet<Integer> seen) {
+public static HashSet<Integer> recurse_press(int number, String[] options, HashSet<Integer> seen) {
     if(String.valueOf(number).length() > 4 || seen.contains(number)) {
         return seen;
     }
     seen.add(number);
     for(String option : options) {
-        seen = recurse_press(interpret(option, number), number, options, seen);
+        seen = recurse_press(interpret(option, number), options, seen);
     }
     return seen;
 }
